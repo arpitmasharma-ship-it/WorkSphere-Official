@@ -23,12 +23,12 @@ function App() {
           {/* Samjho Hamena Dashboard Layout ma Dashboard Content ki jagha Hamena Outlet use kiya hai => to "/" => DashboardLayout Chalega => fir uske agge ke relative hai .  */}
           {/* Dhayan do kishi bhi route ke agge "/" ye nhi laga insted of Dashboard Layout bec vo parent hai baki sb 
 child ,,,,,  index => default ye wala show hoga  */}
-          <Route index element={<DashboardContent />} />
-          <Route path="projects" element={<ProjectsPage />} />
-          <Route path="projects/:projectId" element={<ProjectDetailsPage />} />
-          <Route path="tasks" element={<MyTasksPage />} />
-          <Route path="members" element={<MembersPage />} />
-          <Route path="activity" element={<ActivityHistoryPage />} />
+         <Route index element={<DashboardContent />} />
+    <Route path="projects" element={<ProjectsPage />} />
+    <Route path="projects/:projectId" element={<ProjectDetailsPage />} />
+    <Route path="tasks" element={<MyTasksPage />} />
+    <Route path="members" element={<MembersPage />} />
+    <Route path="activity" element={<ActivityHistoryPage />} />
         </Route>
       </Route>
 
