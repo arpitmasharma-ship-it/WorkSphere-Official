@@ -2,9 +2,14 @@ import { NavLink } from "react-router-dom";
 import { useState } from "react";
 import { createWorkspace } from "../../api/workspaceApi.js";
 
-function Sidebar({ menuOpen, onClose, workspaces, setWorkspaces, selectedWorkspace,
-  setSelectedWorkspace, }) {
-
+function Sidebar({
+  menuOpen,
+  onClose,
+  workspaces,
+  setWorkspaces,
+  selectedWorkspace,
+  setSelectedWorkspace,
+}) {
   const [showForm, setShowForm] = useState(false);
   const [workspaceName, setWorkspaceName] = useState("");
   const [workspaceDescription, setWorkspaceDescription] = useState("");
@@ -21,16 +26,11 @@ function Sidebar({ menuOpen, onClose, workspaces, setWorkspaces, selectedWorkspa
         description: workspaceDescription,
       });
 
-      // Update Sidebar workspace list
       setWorkspaces((prevWorkspaces) => [
         ...prevWorkspaces,
         response.data.workspace,
       ]);
-      /* prevWorkspaces = current workspace list.
-...prevWorkspaces = existing workspaces ko preserve karta hai.
-response.data.workspace = backend se aaya naya workspace. */
 
-      // Reset form
       setWorkspaceName("");
       setWorkspaceDescription("");
       setShowForm(false);
@@ -41,8 +41,6 @@ response.data.workspace = backend se aaya naya workspace. */
       );
     }
   };
-
-
 
   return (
     <>
@@ -56,8 +54,9 @@ response.data.workspace = backend se aaya naya workspace. */
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col border-r border-border bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full" // this is imp for sidebar 
-          }`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col border-r border-border bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+          menuOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
       >
         {/* Logo */}
         <div className="flex h-14 items-center gap-3 border-b border-border px-5">
@@ -70,11 +69,7 @@ response.data.workspace = backend se aaya naya workspace. */
           </span>
         </div>
 
-
-
         {/* Workspace List */}
-
-
         <div className="border-b border-border p-4">
           <p className="mb-3 px-1 text-xs font-semibold uppercase tracking-wide text-[#747686]">
             Your Workspaces
@@ -87,7 +82,6 @@ response.data.workspace = backend se aaya naya workspace. */
             + Create Workspace
           </button>
 
-          {/* Agr mera showForm true hai tho .  */}
           {showForm && (
             <form onSubmit={handleCreateWorkspace} className="space-y-2">
               <input
@@ -126,12 +120,16 @@ response.data.workspace = backend se aaya naya workspace. */
                 key={workspace._id}
                 onClick={() => {
                   setSelectedWorkspace(workspace);
-                  localStorage.setItem("selectedWorkspaceId", workspace._id);
+                  localStorage.setItem(
+                    "selectedWorkspaceId",
+                    workspace._id
+                  );
                 }}
-                className={`w-full rounded-md px-3 py-2 text-left text-sm ${selectedWorkspace?._id === workspace._id
-                  ? "bg-[#E8EDFF] font-semibold text-primary"
-                  : "text-[#444655] hover:bg-[#F4F2FF]"
-                  }`}
+                className={`w-full rounded-md px-3 py-2 text-left text-sm ${
+                  selectedWorkspace?._id === workspace._id
+                    ? "bg-[#E8EDFF] font-semibold text-primary"
+                    : "text-[#444655] hover:bg-[#F4F2FF]"
+                }`}
               >
                 {workspace.name}
               </button>
@@ -145,8 +143,6 @@ response.data.workspace = backend se aaya naya workspace. */
           </div>
         </div>
 
-
-
         {/* Navigation */}
         <nav className="flex-1 p-4">
           <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wide text-[#747686]">
@@ -154,67 +150,76 @@ response.data.workspace = backend se aaya naya workspace. */
           </p>
 
           <div className="space-y-1">
+            {/* Dashboard */}
             <NavLink
-              to="/"
+              to="/dashboard"
               end
               onClick={onClose}
               className={({ isActive }) =>
-                `w-full block rounded-md px-3 py-2 text-left text-sm ${isActive
-                  ? "bg-[#E8EDFF] font-semibold text-primary"
-                  : "text-[#444655] hover:bg-[#F4F2FF]"
+                `block w-full rounded-md px-3 py-2 text-left text-sm ${
+                  isActive
+                    ? "bg-[#E8EDFF] font-semibold text-primary"
+                    : "text-[#444655] hover:bg-[#F4F2FF]"
                 }`
               }
             >
               Dashboard
             </NavLink>
 
+            {/* Projects */}
             <NavLink
-              to="/projects"
+              to="/dashboard/projects"
               onClick={onClose}
               className={({ isActive }) =>
-                `w-full block rounded-md px-3 py-2 text-left text-sm ${isActive
-                  ? "bg-[#E8EDFF] font-semibold text-primary"
-                  : "text-[#444655] hover:bg-[#F4F2FF]"
+                `block w-full rounded-md px-3 py-2 text-left text-sm ${
+                  isActive
+                    ? "bg-[#E8EDFF] font-semibold text-primary"
+                    : "text-[#444655] hover:bg-[#F4F2FF]"
                 }`
               }
             >
               Projects
             </NavLink>
 
+            {/* My Tasks */}
             <NavLink
-              to="/tasks"
+              to="/dashboard/tasks"
               onClick={onClose}
               className={({ isActive }) =>
-                `block w-full rounded-md px-3 py-2 text-left text-sm ${isActive
-                  ? "bg-[#E8EDFF] font-semibold text-primary"
-                  : "text-[#444655] hover:bg-[#F4F2FF]"
+                `block w-full rounded-md px-3 py-2 text-left text-sm ${
+                  isActive
+                    ? "bg-[#E8EDFF] font-semibold text-primary"
+                    : "text-[#444655] hover:bg-[#F4F2FF]"
                 }`
               }
             >
               My Tasks
             </NavLink>
 
+            {/* Members */}
             <NavLink
-              to="/members"
+              to="/dashboard/members"
               onClick={onClose}
               className={({ isActive }) =>
-                `block w-full rounded-md px-3 py-2 text-left text-sm ${isActive
-                  ? "bg-[#E8EDFF] font-semibold text-primary"
-                  : "text-[#444655] hover:bg-[#F4F2FF]"
+                `block w-full rounded-md px-3 py-2 text-left text-sm ${
+                  isActive
+                    ? "bg-[#E8EDFF] font-semibold text-primary"
+                    : "text-[#444655] hover:bg-[#F4F2FF]"
                 }`
               }
             >
               Members
             </NavLink>
 
-
+            {/* Activity History */}
             <NavLink
-              to="/activity"
+              to="/dashboard/activity"
               onClick={onClose}
               className={({ isActive }) =>
-                `block w-full rounded-md px-3 py-2 text-left text-sm ${isActive
-                  ? "bg-[#E8EDFF] font-semibold text-primary"
-                  : "text-[#444655] hover:bg-[#F4F2FF]"
+                `block w-full rounded-md px-3 py-2 text-left text-sm ${
+                  isActive
+                    ? "bg-[#E8EDFF] font-semibold text-primary"
+                    : "text-[#444655] hover:bg-[#F4F2FF]"
                 }`
               }
             >
