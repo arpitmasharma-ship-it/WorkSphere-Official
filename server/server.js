@@ -24,15 +24,25 @@ app.use(express.json());
 
 
 // app.use(cors());
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://work-sphere-official-tau.vercel.app"
+];
+
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://work-sphere-official-tau.vercel.app",
-        "https://work-sphere-official-xtx28t9v3-arpitmasharma-ship-its-projects.vercel.app"
-    ],
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            /^https:\/\/work-sphere-official-[a-z0-9]+-arpitmasharma-ship-its-projects\.vercel\.app$/.test(origin)
+        ) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
 }));
-
 
 
 app.use("/api/tasks", taskRoutes);
