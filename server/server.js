@@ -27,7 +27,8 @@ app.use(express.json());
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://work-sphere-official-tau.vercel.app"
+        "https://work-sphere-official-tau.vercel.app",
+        "https://work-sphere-official-xtx28t9v3-arpitmasharma-ship-its-projects.vercel.app"
     ],
     credentials: true
 }));
