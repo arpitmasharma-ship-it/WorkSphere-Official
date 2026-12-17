@@ -198,11 +198,13 @@ const RegisterPage = () => {
               Your team's next chapter starts here.
             </p>
 
-            <div>
-              <button onClick={navigate("/login")}  className="w-full bg-[#1749D1] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#123BAF] disabled:cursor-not-allowed disabled:opacity-60"  >
-                Login
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="w-full bg-[#1749D1] px-5 py-3.5 text-sm font-semibold text-white"
+            >
+              Login
+            </button>
 
           </div>
         </div>
