@@ -59,7 +59,7 @@ function ProjectCard({ projectId, name, description, status, progress, onDelete,
 
                     <button
                         className="mt-4 rounded-md border border-blue-500 px-3 py-2 text-sm text-blue-500"
-                        onClick={() => navigate(`/projects/${projectId}`)}
+                        onClick={() => navigate(`/dashboard/projects/${projectId}`)}
                     >
                         View Details
                     </button>
