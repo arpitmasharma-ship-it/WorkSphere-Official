@@ -21,7 +21,18 @@ connectDB();
 const app = express();
 app.use(express.json()); // When our React frontend sends data to the backend, it often sends JSON.
 app.use(express.json());
-app.use(cors());
+
+
+// app.use(cors());
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://work-sphere-official-tau.vercel.app"
+    ],
+    credentials: true
+}));
+
+
 
 app.use("/api/tasks", taskRoutes);
 app.use("/api/projects", projectRoutes);

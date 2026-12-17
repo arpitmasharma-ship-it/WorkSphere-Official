@@ -38,7 +38,7 @@ const LoginPage = () => {
         JSON.stringify(response.data.user)
       );
 
-      navigate("/");
+navigate("/dashboard");
     } catch (error) {
       setError(
         error.response?.data?.message || "Login failed"
@@ -52,9 +52,9 @@ const LoginPage = () => {
   // if token is already present then we dont need to open the login page again then we just need to redirect it to the dashboard .
   const token = localStorage.getItem("token");
 
-  if (token) {
-    return <Navigate to="/" replace />;
-  }
+ if (token) {
+  return <Navigate to="/dashboard" replace />;
+}
 
   return (
   <div className="min-h-screen bg-[#F7F7F4] p-4 md:p-6">

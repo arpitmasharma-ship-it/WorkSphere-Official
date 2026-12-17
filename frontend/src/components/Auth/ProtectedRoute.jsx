@@ -7,22 +7,15 @@
 */
 import { Navigate, Outlet } from "react-router-dom";
 
-
 const ProtectedRoute = () => {
     const token = localStorage.getItem("token");
 
+    // Token nahi hai toh login page par bhejo
     if (!token) {
         return <Navigate to="/login" replace />;
     }
 
-    /* 
-    Abhi ek issue hai: agar User already logged in hai aur /login open karta hai, toh Login page phir bhi show hota hai.
-
-Hum ise fix karenge:
-- Token present → Dashboard (/) par redirect.
-- Token absent → Login page show.
-     */
-
+    // Token hai toh protected page access karne do
     return <Outlet />;
 };
 

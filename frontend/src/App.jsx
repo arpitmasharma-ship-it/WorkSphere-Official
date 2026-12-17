@@ -16,10 +16,10 @@ function App() {
 
       {/* Step 1: ProtectedRoute */}
       <Route element={<ProtectedRoute />}>
-      
+
         {/* Step 2 : DashboardLayout  */}
         {/* Dashboard Routes */}
-        <Route path="/" element={<DashboardLayout />}>
+        <Route path="/dashboard" element={<DashboardLayout />}>
           {/* Samjho Hamena Dashboard Layout ma Dashboard Content ki jagha Hamena Outlet use kiya hai => to "/" => DashboardLayout Chalega => fir uske agge ke relative hai .  */}
           {/* Dhayan do kishi bhi route ke agge "/" ye nhi laga insted of Dashboard Layout bec vo parent hai baki sb 
 child ,,,,,  index => default ye wala show hoga  */}
@@ -28,12 +28,14 @@ child ,,,,,  index => default ye wala show hoga  */}
           <Route path="projects/:projectId" element={<ProjectDetailsPage />} />
           <Route path="tasks" element={<MyTasksPage />} />
           <Route path="members" element={<MembersPage />} />
-            <Route path="activity" element={<ActivityHistoryPage />} />
+          <Route path="activity" element={<ActivityHistoryPage />} />
         </Route>
       </Route>
 
 
       {/* Authentication Routes */}
+      {/* Authentication Routes */}
+      <Route path="/" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
